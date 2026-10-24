@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
+    <!-- Google Search Console 網站擁有權驗證標記 -->
+    <meta name="google-site-verification" content="2QlN6ksjX395w7b6bD5BxTZLEEqxE_UtvejRXEqwPSI" />
+
     <!-- SEO 搜尋引擎最佳化與關鍵字設定 -->
     <title id="html-page-title">LIVE 演唱會｜2027跨年晚會 - 即時行程、卡司陣容、煙火轉播與活動總覽</title>
     <meta name="description" id="html-page-desc" content="全臺最完整的 2027 跨年晚會與元旦升旗典禮資訊平台！即時更新臺北 101 煙火、幸福臺中、高雄夢時代、義大世界、總統府升旗等各大活動最新陣容、時間地點與交通時刻表。">
@@ -18,8 +21,8 @@
     <meta property="og:image" id="og-page-image" content="https://lh3.googleusercontent.com/d/1clkcdAdlpo1ZMuRdUjrn0mtLtQhoK_PO">
     <meta property="og:locale" content="zh_TW">
 
-    <!-- JSON-LD 結構化資料 -->
-    <script type="application/ld+json">
+    <!-- JSON-LD 靜態基礎結構化資料 -->
+    <script type="application/ld+json" id="static-jsonld">
     {
       "@context": "https://schema.org",
       "@type": "EventSeries",
@@ -38,6 +41,9 @@
       }
     }
     </script>
+
+    <!-- 動態 JSON-LD 注入容器 (讓 Google 搜尋精確抓取單一活動與卡司) -->
+    <script type="application/ld+json" id="dynamic-events-jsonld"></script>
 
     <!-- PWA & Mobile Meta Tags -->
     <meta name="theme-color" content="#ffffff">
@@ -160,7 +166,7 @@
         <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl animate-soft-glow" style="animation-delay: 4s;"></div>
     </div>
 
-    <!-- Header Navigation (點擊 LOGO 全面重整清空搜尋並平滑置頂；頁首社群圖示常態底色還原) -->
+    <!-- Header Navigation (點擊 LOGO 全面重整清空搜尋並平滑置頂；頁首社群圖示還原常態淺色膠囊底色與邊框) -->
     <header class="sticky top-0 z-40 clean-panel border-b border-slate-200 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer shrink-0" onclick="handleNavClick('home')">
@@ -171,7 +177,7 @@
                 </div>
             </div>
 
-            <!-- 右側導覽與社群 (還原常態淺色膠囊底色與邊框) -->
+            <!-- 右側導覽與社群 (還原常態專屬膠囊底色與邊框) -->
             <div class="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
                 <div class="flex items-center space-x-1 border-r border-slate-200 pr-2 sm:pr-3">
                     <a href="https://www.instagram.com/livetws/" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-pink-50/80 text-pink-600 border border-pink-100 hover:bg-pink-100 transition shadow-2xs" title="Instagram">
@@ -261,7 +267,7 @@
                 </div>
             </div>
 
-            <!-- Events Grid (黃金排序法則呈現；初次載入中顯示骨架動畫) -->
+            <!-- Events Grid (黃金排序呈現；初次載入顯示骨架動畫) -->
             <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
             <!-- 首頁右下角回到 TOP 浮動按鈕 -->
@@ -280,7 +286,7 @@
             </div>
         </div>
 
-        <!-- ==================== HISTORY TAB (歷史活動專區 - 隔日00:00準時下架入此) ==================== -->
+        <!-- ==================== HISTORY TAB (歷史活動專區) ==================== -->
         <div id="view-history" class="space-y-6 hidden animate-fadeIn">
             <div class="clean-panel p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                 <div class="flex items-center justify-between">
@@ -431,7 +437,7 @@
                     </div>
                 </div>
 
-                <!-- 四段式清單分頁列 (單一ICON、精簡名稱：進行中、隱藏與草稿、歷史活動、探索雷達) -->
+                <!-- 四段式清單分頁列 -->
                 <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
                     <button onclick="openAddModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-1.5 shadow-md shadow-indigo-600/25 shrink-0 transition">
                         <i data-lucide="plus" class="w-4 h-4"></i><span>新增活動</span>
@@ -468,7 +474,7 @@
                             <button onclick="triggerCloudCrawler()" id="radar-crawl-btn" class="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition">
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>立即手動掃描全臺活動</span>
                             </button>
-                            <!-- 新增：探索雷達一鍵清空按鈕 -->
+                            <!-- 一鍵清空按鈕 -->
                             <button onclick="clearAllRadarEventsPrompt()" class="px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-600 rounded-xl text-xs font-bold border border-rose-200 shadow-2xs flex items-center space-x-1 transition" title="清空雷達待審池中所有項目">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>一鍵清空</span>
                             </button>
@@ -620,7 +626,7 @@
         </div>
     </div>
 
-    <!-- Detail Modal (雙層強制捲軸歸零置頂，首圖與大標題永遠居首；轉播資訊放置於最末端收尾) -->
+    <!-- Detail Modal (雙層強制捲軸歸零置頂；轉播資訊放置於最末端收尾) -->
     <div id="detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden no-print overflow-y-auto">
         <div id="detail-modal-card" class="clean-panel w-full max-w-2xl rounded-2xl overflow-hidden border border-slate-200 shadow-2xl max-h-[90vh] flex flex-col bg-white">
             <div id="modal-content" class="overflow-y-auto p-5 sm:p-6 space-y-4 flex-1"></div>
@@ -821,7 +827,7 @@
                         <input type="text" id="input-published-at" placeholder="例如：2026/11/01 10:00" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-mono">
                     </div>
 
-                    <!-- 新增：活動異動標籤 (下拉選單 + 可自訂鍵入) -->
+                    <!-- 活動異動標籤 (下拉選單 + 可自訂鍵入) -->
                     <div class="flex flex-col space-y-1">
                         <label class="text-xs font-bold text-amber-900 flex items-center space-x-1">
                             <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-600"></i>
@@ -1204,7 +1210,7 @@
         let currentModalEventId = null;
         let isAdminUnlocked = false;
 
-        let isInitialLoading = true; // 初次載入狀態鎖
+        let isInitialLoading = true;
 
         let adminCurrentRegionFilter = 'all';
         let adminCurrentCategoryFilter = 'all';
@@ -1242,7 +1248,6 @@
             restoreSavedTab();
             handleUrlEventDeepLink();
 
-            // 監聽滾動以控制首頁「回到 TOP」浮動按鈕淡入淡出
             window.addEventListener('scroll', handleWindowScroll);
 
             window.addEventListener('hashchange', () => {
@@ -1257,7 +1262,6 @@
             await syncDataFromCloud(false);
         };
 
-        // 首頁右下角回到 TOP 捲動監聽
         function handleWindowScroll() {
             const topBtn = document.getElementById('back-to-top-btn');
             if (!topBtn) return;
@@ -1292,6 +1296,73 @@
             return cleanUrl;
         }
 
+        /**
+         * 動態注入 Google 搜尋引擎 Event 結構化資料 (JSON-LD)
+         */
+        function injectDynamicEventsJsonLd() {
+            const container = document.getElementById('dynamic-events-jsonld');
+            if (!container) return;
+
+            const activeEvents = events.filter(e => !isEffectivelyClosed(e) && e.status !== 'hidden');
+            if (activeEvents.length === 0) {
+                container.textContent = '';
+                return;
+            }
+
+            const schemaList = activeEvents.map(e => {
+                const range = parseEventRange(e.time);
+                let isoStart = "2026-12-31T19:00:00+08:00";
+                let isoEnd = "2027-01-01T01:00:00+08:00";
+
+                if (range.startDate.getTime() < 8640000000000000) {
+                    const s = range.startDate;
+                    isoStart = `${s.getFullYear()}-${String(s.getMonth()+1).padStart(2,'0')}-${String(s.getDate()).padStart(2,'0')}T${String(s.getHours()).padStart(2,'0')}:${String(s.getMinutes()).padStart(2,'0')}:00+08:00`;
+                }
+                if (range.endDate.getTime() < 8640000000000000) {
+                    const ed = range.endDate;
+                    isoEnd = `${ed.getFullYear()}-${String(ed.getMonth()+1).padStart(2,'0')}-${String(ed.getDate()).padStart(2,'0')}T${String(ed.getHours()).padStart(2,'0')}:${String(ed.getMinutes()).padStart(2,'0')}:00+08:00`;
+                }
+
+                const performers = parseLineupNames(e.lineup).map(name => ({
+                    "@type": "PerformingGroup",
+                    "name": name
+                }));
+
+                const cover = getEffectiveCoverImage(e);
+
+                return {
+                    "@context": "https://schema.org",
+                    "@type": "Event",
+                    "name": e.name,
+                    "startDate": isoStart,
+                    "endDate": isoEnd,
+                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                    "eventStatus": e.postpone_status ? "https://schema.org/EventPostponed" : "https://schema.org/EventScheduled",
+                    "location": {
+                        "@type": "Place",
+                        "name": e.location || (e.city + "市民廣場"),
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": e.city,
+                            "addressCountry": "TW"
+                        }
+                    },
+                    "image": cover ? [cover] : [FIXED_OG_IMAGE_URL],
+                    "description": e.content || `${e.city} ${e.name} 即時行程資訊、時刻表與表演卡司總覽。`,
+                    "performer": performers.length > 0 ? performers : undefined,
+                    "offers": {
+                        "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "TWD",
+                        "availability": "https://schema.org/InStock",
+                        "url": e.link || window.location.href
+                    }
+                };
+            });
+
+            container.textContent = JSON.stringify(schemaList);
+        }
+
         function loadLocalEventsCache() {
             const saved = localStorage.getItem('tw_nye_events_2027_production');
             if (saved) {
@@ -1314,6 +1385,7 @@
             }
             if (events.length > 0) {
                 isInitialLoading = false;
+                injectDynamicEventsJsonLd();
             }
         }
 
@@ -1422,7 +1494,6 @@
             }
         }
 
-        // 活動日結束後的隔天凌晨 00:00:00 起，即刻入歷史區
         function isEventPastMidnight(timeStr) {
             if (!timeStr) return false;
             const range = parseEventRange(timeStr);
@@ -1485,7 +1556,6 @@
             return (match && match[2].length === 11) ? `https://www.youtube.com/embed/${match[2]}` : '';
         }
 
-        // 轉播資訊文字解析，將 [文字](網址) 轉為乾淨連結，不直接秀出裸網址
         function formatBroadcastText(text) {
             if (!text) return '';
             let formatted = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g, function(match, label, url) {
@@ -1892,6 +1962,7 @@
                             renderEvents();
                             updateStats();
                             updateCarouselView();
+                            injectDynamicEventsJsonLd();
 
                             isHistoryRendered = false;
                             isBookmarksRendered = false;
@@ -1965,6 +2036,7 @@
             localStorage.setItem('tw_nye_events_2027_production', JSON.stringify(events));
             localStorage.setItem('tw_nye_radar_events_cache', JSON.stringify(radarEvents));
             updateStats();
+            injectDynamicEventsJsonLd();
         }
 
         async function syncToGoogleSheet() {
@@ -2998,7 +3070,6 @@
                 const lineupSummary = formatLineupSummary(e.lineup);
                 const cover = getEffectiveCoverImage(e);
 
-                // 異動標籤自訂判斷：有自訂標籤優先於 NEW 標籤顯示
                 const postponeLabel = String(e.postpone_status || '').trim();
 
                 let imageHtml = cover ? 
@@ -3014,7 +3085,6 @@
                             <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
                                 ${isPinned ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md flex items-center space-x-1"><span>置頂</span></span>` : ''}
                                 ${isTicket ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-md flex items-center space-x-1"><span>🎫 售票</span></span>` : ''}
-                                <!-- 左上角膠囊只顯示縣市 -->
                                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badgeColor} text-white shadow-md">
                                     ${e.city}
                                 </span>
@@ -4142,7 +4212,6 @@
             }
         }
 
-        // 新增：一鍵清空探索雷達池功能 (二次防呆確認 + 同步雲端)
         async function clearAllRadarEventsPrompt() {
             if (radarEvents.length === 0) {
                 alert('目前雷達待審池本來就是空的，無需清空！');
@@ -4234,6 +4303,7 @@
                 view_count: 0,
                 admission: "免費自由入場",
                 published_at: UtilitiesFormatNow(),
+                postpone_status: "",
                 is_pinned: false,
                 is_ticket: false,
                 ticket_title: "售票方式",
@@ -4242,7 +4312,6 @@
                 content_images: "",
                 youtube_url: "",
                 broadcast_info: "",
-                postpone_status: "",
                 image: "",
                 lineup: "",
                 lineup_image: "",
@@ -4604,6 +4673,7 @@
             renderBookmarks();
             renderAdminTable();
             updateCarouselView();
+            injectDynamicEventsJsonLd();
             closeFormModal();
 
             const success = await syncToGoogleSheet();
@@ -4640,6 +4710,7 @@
                 renderBookmarks();
                 renderAdminTable();
                 updateCarouselView();
+                injectDynamicEventsJsonLd();
                 await syncToGoogleSheet();
             }
         }
