@@ -284,6 +284,18 @@
                 <p class="text-sm text-slate-500 max-w-sm mb-4">請嘗試更換關鍵字搜尋，或重設篩選條件。</p>
                 <button onclick="resetSearch()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium shadow-sm">清除搜尋條件</button>
             </div>
+
+            <!-- SEO 語意化全場次活動索引區 (讓 Google 爬蟲直接讀取並索引每一場單一活動文章與卡司內容) -->
+            <section id="seo-semantic-directory" aria-label="全臺各縣市跨年晚會與元旦升旗活動完整目錄" class="pt-6 border-t border-slate-200/70 space-y-3">
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                    <h2 class="font-bold text-slate-700 flex items-center space-x-1.5">
+                        <i data-lucide="list" class="w-3.5 h-3.5 text-indigo-600"></i>
+                        <span>全臺活動行程與卡司文字總覽目錄</span>
+                    </h2>
+                    <span>點擊任一場次可開啟完整時刻表與轉播資訊</span>
+                </div>
+                <div id="seo-semantic-articles" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600"></div>
+            </section>
         </div>
 
         <!-- ==================== HISTORY TAB (歷史活動專區) ==================== -->
@@ -983,7 +995,7 @@
                         <span id="lineup-upload-status" class="text-[11px] text-violet-600 mt-1 block"></span>
                     </div>
                     <div id="input-lineup-image-box" class="hidden">
-                        <input type="text" id="input-lineup-image-manual" placeholder="貼上海報網址 (多個以逗號隔開，支援自動代理防破圖)" onchange="addManualImageToStore('input-lineup-image-manual', 'lineup-images-store', 'lineup-gallery-container')" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="input-lineup-image-manual" placeholder="貼上海報網址 (多個請用換行或空格分隔，完美支援 IG/Threads 多圖防破圖)" onchange="addManualImageToStore('input-lineup-image-manual', 'lineup-images-store', 'lineup-gallery-container')" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs">
                     </div>
                     <input type="hidden" id="lineup-images-store">
                     <div id="lineup-gallery-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
@@ -1011,7 +1023,7 @@
                         <span id="schedule-upload-status" class="text-[11px] text-slate-700 mt-1 block"></span>
                     </div>
                     <div id="input-schedule-image-box" class="hidden">
-                        <input type="text" id="input-schedule-image-manual" placeholder="貼上海報網址 (多個以逗號隔開，支援自動代理防破圖)" onchange="addManualImageToStore('input-schedule-image-manual', 'schedule-images-store', 'schedule-gallery-container')" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="input-schedule-image-manual" placeholder="貼上海報網址 (多個請用換行或空格分隔，完美支援 IG/Threads 多圖防破圖)" onchange="addManualImageToStore('input-schedule-image-manual', 'schedule-images-store', 'schedule-gallery-container')" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs">
                     </div>
                     <input type="hidden" id="schedule-images-store">
                     <div id="schedule-gallery-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
@@ -1037,7 +1049,7 @@
                         <span id="content-upload-status" class="text-[11px] text-indigo-600 mt-1 block"></span>
                     </div>
                     <div id="input-content-image-box" class="hidden">
-                        <input type="text" id="input-content-image-manual" placeholder="貼上圖片網址 (多個以逗號隔開，支援自動代理防破圖)" onchange="addManualImageToStore('input-content-image-manual', 'content-images-store', 'content-gallery-container')" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs">
+                        <input type="text" id="input-content-image-manual" placeholder="貼上圖片網址 (多個請用換行或空格分隔，完美支援 IG/Threads 多圖防破圖)" onchange="addManualImageToStore('input-content-image-manual', 'content-images-store', 'content-gallery-container')" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs">
                     </div>
                     <input type="hidden" id="content-images-store">
                     <div id="content-gallery-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
@@ -1171,6 +1183,7 @@
     <script>
         const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwQftVg70yJwJJ6kuvy3dRFetPStKr05ntksXZzqkoB-KMNTQ8fCuT-mY95b0RYPX61/exec";
         const FIXED_OG_IMAGE_URL = "https://lh3.googleusercontent.com/d/1clkcdAdlpo1ZMuRdUjrn0mtLtQhoK_PO";
+        const MULTI_IMG_DELIM = "|||"; // 安全多圖分隔符，徹底避免切斷 IG/Threads 網址中自帶的逗號
 
         const REGION_MAP = {
             '基隆市': '北部', '臺北市': '北部', '新北市': '北部', '桃園市': '北部', '新竹市': '北部', '新竹縣': '北部',
@@ -1259,7 +1272,12 @@
                 handleUrlEventDeepLink();
             });
 
+            window.addEventListener('popstate', () => {
+                handleUrlEventDeepLink();
+            });
+
             await syncDataFromCloud(false);
+            handleUrlEventDeepLink(); // 雲端最新資料抓回後再次檢查深層網址並自動展開單篇文章
         };
 
         function handleWindowScroll() {
@@ -1289,11 +1307,35 @@
         function normalizeImageUrl(url) {
             if (!url) return '';
             const cleanUrl = String(url).trim();
+            if (!cleanUrl) return '';
             if (cleanUrl.startsWith('https://wsrv.nl/?url=')) return cleanUrl;
             if (/cdninstagram\.com|fbcdn\.net/i.test(cleanUrl)) {
                 return `https://wsrv.nl/?url=${encodeURIComponent(cleanUrl)}`;
             }
             return cleanUrl;
+        }
+
+        /**
+         * 智慧多圖字串拆解器：
+         * 支援新版 `|||` 分隔符、換行，並能智慧辨識 `https://` / `http://` 邊界，
+         * 徹底防止 Meta 網址自帶逗號 `,` 造成第二張以後被切斷破圖！
+         */
+        function splitImageUrls(rawStr) {
+            if (!rawStr) return [];
+            const str = String(rawStr).trim();
+            if (!str) return [];
+
+            // 1. 若有新版安全分隔符 `|||` 或換行，優先以此拆解
+            if (str.includes(MULTI_IMG_DELIM)) {
+                return str.split(MULTI_IMG_DELIM).map(u => normalizeImageUrl(u)).filter(Boolean);
+            }
+            if (str.includes('\n')) {
+                return str.split(/\r?\n+/).map(u => normalizeImageUrl(u)).filter(Boolean);
+            }
+
+            // 2. 智慧偵測多個 http:// 或 https:// 網址的起始邊界（相容舊資料逗號或空格，且不會切斷網址中間的逗號）
+            const matches = str.split(/,(?=\s*https?:\/\/)|\s+(?=https?:\/\/)/i);
+            return matches.map(u => normalizeImageUrl(u)).filter(Boolean);
         }
 
         /**
@@ -1308,6 +1350,8 @@
                 container.textContent = '';
                 return;
             }
+
+            const baseUrl = window.location.origin + window.location.pathname;
 
             const schemaList = activeEvents.map(e => {
                 const range = parseEventRange(e.time);
@@ -1329,11 +1373,13 @@
                 }));
 
                 const cover = getEffectiveCoverImage(e);
+                const eventPageUrl = `${baseUrl}?event=${encodeURIComponent(e.id)}`;
 
                 return {
                     "@context": "https://schema.org",
                     "@type": "Event",
                     "name": e.name,
+                    "url": eventPageUrl,
                     "startDate": isoStart,
                     "endDate": isoEnd,
                     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -1355,12 +1401,43 @@
                         "price": "0",
                         "priceCurrency": "TWD",
                         "availability": "https://schema.org/InStock",
-                        "url": e.link || window.location.href
+                        "url": e.link || eventPageUrl
                     }
                 };
             });
 
             container.textContent = JSON.stringify(schemaList);
+        }
+
+        /**
+         * 渲染頁面底部的全場次語意化內容區 (讓 Google 搜尋引擎爬蟲直接收錄每一場單一活動文章、卡司與獨立連結)
+         */
+        function renderSeoSemanticDirectory() {
+            const container = document.getElementById('seo-semantic-articles');
+            if (!container) return;
+
+            const activeEvents = sortEventsByGoldenRule(events.filter(e => !isEffectivelyClosed(e) && e.status !== 'hidden'));
+            if (activeEvents.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = activeEvents.map(e => {
+                const lineupText = e.lineup ? e.lineup.replace(/\n/g, '、') : '依官方最新公布為準';
+                const descSnippet = e.content ? e.content.substring(0, 120) : `${e.city}${e.category}「${e.name}」於 ${e.location} 舉行，活動時間：${e.time}。`;
+                return `
+                    <article class="p-3.5 bg-white/80 hover:bg-white rounded-xl border border-slate-200/80 transition space-y-1 shadow-2xs">
+                        <h3 class="font-bold text-slate-900 text-xs sm:text-sm">
+                            <a href="?event=${encodeURIComponent(e.id)}" onclick="event.preventDefault(); openDetailModal('${e.id}');" class="hover:text-indigo-600 hover:underline">
+                                ${e.name}（${e.city} · ${e.time}）
+                            </a>
+                        </h3>
+                        <p class="text-[11px] text-slate-500"><strong>地點：</strong>${e.location} ｜ <strong>入場：</strong>${e.admission || '免費自由入場'}</p>
+                        <p class="text-[11px] text-indigo-800 line-clamp-1"><strong>演出卡司：</strong>${lineupText}</p>
+                        <p class="text-[11px] text-slate-600 line-clamp-2">${descSnippet}</p>
+                    </article>
+                `;
+            }).join('');
         }
 
         function loadLocalEventsCache() {
@@ -1386,17 +1463,25 @@
             if (events.length > 0) {
                 isInitialLoading = false;
                 injectDynamicEventsJsonLd();
+                renderSeoSemanticDirectory();
             }
         }
 
         function handleUrlEventDeepLink() {
+            // 1. 優先支援標準查詢參數 ?event=evt-123 (Google 搜尋引擎可索引格式)
+            const urlParams = new URLSearchParams(window.location.search);
+            const queryEventId = urlParams.get('event');
+            if (queryEventId) {
+                openDetailModal(queryEventId, false);
+                return;
+            }
+
+            // 2. 向下相容舊版 #home?event=evt-123 網址
             const hash = window.location.hash;
             if (hash.includes('event=')) {
                 const match = hash.match(/event=([^&]+)/);
                 if (match && match[1]) {
-                    setTimeout(() => {
-                        openDetailModal(decodeURIComponent(match[1]));
-                    }, 300);
+                    openDetailModal(decodeURIComponent(match[1]), false);
                 }
             }
         }
@@ -1539,14 +1624,12 @@
         }
 
         function getEffectiveCoverImage(e) {
-            let target = '';
             if (e.image && e.image.trim() !== '') {
-                target = e.image.trim();
-            } else if (e.lineup_image && e.lineup_image.trim() !== '') {
-                const first = e.lineup_image.split(',').filter(Boolean)[0];
-                if (first) target = first.trim();
+                return normalizeImageUrl(e.image.trim());
             }
-            return normalizeImageUrl(target);
+            const lineupArr = splitImageUrls(e.lineup_image);
+            if (lineupArr.length > 0) return lineupArr[0];
+            return '';
         }
 
         function extractYouTubeEmbedUrl(url) {
@@ -1620,7 +1703,10 @@
 
             document.getElementById('header-site-title').innerText = title;
             document.getElementById('header-site-subtitle').innerText = subtitle;
-            document.title = `${title} - 即時行程、卡司陣容、煙火轉播與活動總覽`;
+            
+            if (!currentModalEventId) {
+                document.title = `${title} - 即時行程、卡司陣容、煙火轉播與活動總覽`;
+            }
             
             const ogTitle = document.getElementById('og-page-title');
             if (ogTitle) ogTitle.content = `${title} - 即時行程與活動總覽`;
@@ -1779,7 +1865,7 @@
         function switchTab(tabId, updateHash = true) {
             currentActiveTab = tabId;
             localStorage.setItem('tw_nye_active_tab', tabId);
-            if (updateHash) {
+            if (updateHash && !window.location.search.includes('event=')) {
                 history.replaceState(null, null, `#${tabId}`);
             }
 
@@ -1963,6 +2049,7 @@
                             updateStats();
                             updateCarouselView();
                             injectDynamicEventsJsonLd();
+                            renderSeoSemanticDirectory();
 
                             isHistoryRendered = false;
                             isBookmarksRendered = false;
@@ -2037,6 +2124,7 @@
             localStorage.setItem('tw_nye_radar_events_cache', JSON.stringify(radarEvents));
             updateStats();
             injectDynamicEventsJsonLd();
+            renderSeoSemanticDirectory();
         }
 
         async function syncToGoogleSheet() {
@@ -2408,7 +2496,7 @@
                 return;
             }
 
-            let currentUrls = document.getElementById(storeInputId).value.split(',').filter(Boolean);
+            let currentUrls = splitImageUrls(document.getElementById(storeInputId).value);
             let successCount = 0;
 
             for (let i = 0; i < files.length; i++) {
@@ -2434,7 +2522,7 @@
                 }
             }
 
-            document.getElementById(storeInputId).value = currentUrls.join(',');
+            document.getElementById(storeInputId).value = currentUrls.join(MULTI_IMG_DELIM);
             renderGallery(storeInputId, galleryContainerId);
             if (statusEl) statusEl.innerText = `✅ 已成功加入 ${successCount} 張圖片！`;
             event.target.value = '';
@@ -2443,17 +2531,18 @@
         function addManualImageToStore(manualInputId, storeInputId, galleryContainerId) {
             const val = document.getElementById(manualInputId).value.trim();
             if (!val) return;
-            const newUrls = val.split(/[,，\s]+/).filter(Boolean).map(u => normalizeImageUrl(u));
-            let currentUrls = document.getElementById(storeInputId).value.split(',').filter(Boolean);
+            // 使用安全拆解，絕不會把 IG/Threads 網址中自帶的逗號切斷
+            const newUrls = splitImageUrls(val);
+            let currentUrls = splitImageUrls(document.getElementById(storeInputId).value);
             currentUrls = currentUrls.concat(newUrls);
-            document.getElementById(storeInputId).value = currentUrls.join(',');
+            document.getElementById(storeInputId).value = currentUrls.join(MULTI_IMG_DELIM);
             renderGallery(storeInputId, galleryContainerId);
             document.getElementById(manualInputId).value = '';
         }
 
         function renderGallery(storeInputId, galleryContainerId) {
             const container = document.getElementById(galleryContainerId);
-            const urls = document.getElementById(storeInputId).value.split(',').filter(Boolean).map(u => normalizeImageUrl(u));
+            const urls = splitImageUrls(document.getElementById(storeInputId).value);
             const actName = document.getElementById('input-name')?.value.trim() || '圖片';
             
             container.innerHTML = urls.map((url, idx) => `
@@ -2477,20 +2566,20 @@
         }
 
         function moveImageOrder(storeInputId, galleryContainerId, idx, direction) {
-            let urls = document.getElementById(storeInputId).value.split(',').filter(Boolean);
+            let urls = splitImageUrls(document.getElementById(storeInputId).value);
             const targetIdx = idx + direction;
             if (targetIdx < 0 || targetIdx >= urls.length) return;
             const temp = urls[idx];
             urls[idx] = urls[targetIdx];
             urls[targetIdx] = temp;
-            document.getElementById(storeInputId).value = urls.join(',');
+            document.getElementById(storeInputId).value = urls.join(MULTI_IMG_DELIM);
             renderGallery(storeInputId, galleryContainerId);
         }
 
         function removeImageFromStore(storeInputId, galleryContainerId, targetIdx) {
-            let currentUrls = document.getElementById(storeInputId).value.split(',').filter(Boolean);
+            let currentUrls = splitImageUrls(document.getElementById(storeInputId).value);
             currentUrls.splice(targetIdx, 1);
-            document.getElementById(storeInputId).value = currentUrls.join(',');
+            document.getElementById(storeInputId).value = currentUrls.join(MULTI_IMG_DELIM);
             renderGallery(storeInputId, galleryContainerId);
         }
 
@@ -2508,21 +2597,15 @@
             let allCloudImages = [];
             events.forEach(e => {
                 if (e.image && !e.image.startsWith('data:image/')) allCloudImages.push(normalizeImageUrl(e.image));
-                if (e.lineup_image) {
-                    e.lineup_image.split(',').forEach(u => {
-                        if (u && !u.startsWith('data:image/')) allCloudImages.push(normalizeImageUrl(u));
-                    });
-                }
-                if (e.schedule_image) {
-                    e.schedule_image.split(',').forEach(u => {
-                        if (u && !u.startsWith('data:image/')) allCloudImages.push(normalizeImageUrl(u));
-                    });
-                }
-                if (e.content_images) {
-                    e.content_images.split(',').forEach(u => {
-                        if (u && !u.startsWith('data:image/')) allCloudImages.push(normalizeImageUrl(u));
-                    });
-                }
+                splitImageUrls(e.lineup_image).forEach(u => {
+                    if (u && !u.startsWith('data:image/')) allCloudImages.push(u);
+                });
+                splitImageUrls(e.schedule_image).forEach(u => {
+                    if (u && !u.startsWith('data:image/')) allCloudImages.push(u);
+                });
+                splitImageUrls(e.content_images).forEach(u => {
+                    if (u && !u.startsWith('data:image/')) allCloudImages.push(u);
+                });
             });
             if (siteBranding.logoUrl && !siteBranding.logoUrl.startsWith('data:image/')) {
                 allCloudImages.push(siteBranding.logoUrl);
@@ -2565,9 +2648,9 @@
                 const box = document.getElementById(currentPickerContainerTarget);
                 if (box) box.classList.remove('hidden');
             } else {
-                let currentUrls = document.getElementById(currentPickerStoreTarget).value.split(',').filter(Boolean);
+                let currentUrls = splitImageUrls(document.getElementById(currentPickerStoreTarget).value);
                 currentUrls.push(clean);
-                document.getElementById(currentPickerStoreTarget).value = currentUrls.join(',');
+                document.getElementById(currentPickerStoreTarget).value = currentUrls.join(MULTI_IMG_DELIM);
                 renderGallery(currentPickerStoreTarget, currentPickerPreviewTarget);
             }
             closeAssetPicker();
@@ -2959,7 +3042,6 @@
             return false;
         }
 
-        // 首頁排序黃金法則 (同日歸一化 + 依縣市自然排序)
         function sortEventsByGoldenRule(eventList) {
             return eventList.sort((a, b) => {
                 const pinA = a.is_pinned ? 0 : 1;
@@ -3419,8 +3501,8 @@
             return `
                 <div class="${isSingle ? 'w-full' : 'grid grid-cols-1 sm:grid-cols-2 gap-3'}">
                     ${imagesArray.map(img => `
-                        <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-white group cursor-pointer shadow-sm flex items-center justify-center p-1" onclick="openLightbox('${normalizeImageUrl(img)}')">
-                            <img src="${normalizeImageUrl(img)}" alt="海報" class="w-full h-auto ${isSingle ? 'max-h-[85vh]' : 'max-h-[60vh]'} object-contain mx-auto rounded-xl">
+                        <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-white group cursor-pointer shadow-sm flex items-center justify-center p-1" onclick="openLightbox('${img}')">
+                            <img src="${img}" alt="海報" class="w-full h-auto ${isSingle ? 'max-h-[85vh]' : 'max-h-[60vh]'} object-contain mx-auto rounded-xl">
                             <div class="absolute inset-0 bg-black/25 group-hover:bg-black/45 transition flex items-center justify-center opacity-0 group-hover:opacity-100 rounded-2xl">
                                 <span class="px-3.5 py-1.5 bg-black/75 text-white rounded-xl text-xs font-semibold flex items-center space-x-1.5 backdrop-blur-sm shadow-md">
                                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>放大檢視</span>
@@ -3436,7 +3518,8 @@
             const targetEvent = events.find(e => String(e.id) === String(eventId));
             const eventCover = targetEvent ? getEffectiveCoverImage(targetEvent) : '';
             const baseUrl = window.location.origin + window.location.pathname;
-            const shareUrl = `${baseUrl}#home?event=${encodeURIComponent(eventId)}`;
+            // 產生 Google 搜尋與社群共享的標準獨立查詢網址 ?event=...
+            const shareUrl = `${baseUrl}?event=${encodeURIComponent(eventId)}`;
             
             let shareText = `🎉 2027 跨年晚會推薦：【${eventName}】\n📍 地點：${targetEvent ? targetEvent.location : ''}\n⏰ 時間：${targetEvent ? targetEvent.time : ''}`;
             if (targetEvent && targetEvent.lineup) {
@@ -3466,14 +3549,14 @@
                 window.open(url, '_blank');
             } else if (platform === 'copy') {
                 navigator.clipboard.writeText(shareUrl).then(() => {
-                    alert('已成功複製此活動專屬分享連結！');
+                    alert('已成功複製此活動專屬獨立網址（支援 Google 搜尋檢索）！');
                 }).catch(() => {
                     alert('複製失敗，請手動複製網址列。');
                 });
             }
         }
 
-        async function openDetailModal(id) {
+        async function openDetailModal(id, updateUrl = true) {
             const e = events.find(item => String(item.id) === String(id)) || 
                       radarEvents.find(item => String(item.id) === String(id));
             if (!e) return;
@@ -3482,6 +3565,20 @@
             saveDataLocally();
 
             currentModalEventId = id;
+
+            // 同步更新網址列與 SEO 頁面標題/描述，讓單篇文章內容具備獨立檢索識別性
+            if (updateUrl) {
+                const newUrl = `${window.location.pathname}?event=${encodeURIComponent(id)}`;
+                history.pushState({ eventId: id }, '', newUrl);
+            }
+            const siteName = siteBranding.title || "LIVE 演唱會｜2027跨年晚會";
+            document.title = `${e.name}（${e.city}）- 演出卡司、時刻表與轉播資訊｜${siteName}`;
+            const metaDesc = document.getElementById('html-page-desc');
+            if (metaDesc) {
+                const lineupShort = e.lineup ? `演出卡司：${e.lineup.replace(/\n/g, '、')}。` : '';
+                metaDesc.content = `${e.name}，活動時間：${e.time}，地點：${e.location}。${lineupShort}${e.content ? e.content.substring(0, 100) : ''}`;
+            }
+
             const isBookmarked = bookmarks.includes(String(id));
             const content = document.getElementById('modal-content');
             const outerModal = document.getElementById('detail-modal');
@@ -3492,9 +3589,10 @@
             const badgeColor = getRegionBadgeColor(e.region);
             const cover = getEffectiveCoverImage(e);
 
-            const lineupImgs = (e.lineup_image || '').split(',').filter(Boolean);
-            const scheduleImgs = (e.schedule_image || '').split(',').filter(Boolean);
-            const contentImgs = (e.content_images || '').split(',').filter(Boolean);
+            // 使用智慧拆解器 splitImageUrls，確保第二張以後的 IG/Threads 圖片完整無缺
+            const lineupImgs = splitImageUrls(e.lineup_image);
+            const scheduleImgs = splitImageUrls(e.schedule_image);
+            const contentImgs = splitImageUrls(e.content_images);
             const youtubeEmbed = extractYouTubeEmbedUrl(e.youtube_url);
             const postponeLabel = String(e.postpone_status || '').trim();
 
@@ -3716,12 +3814,23 @@
         function closeDetailModal() {
             document.getElementById('detail-modal').classList.add('hidden');
             currentModalEventId = null;
+
+            // 關閉彈窗時自動清除 ?event= 參數，並還原首頁預設 SEO 標題與描述
+            if (window.location.search.includes('event=')) {
+                history.replaceState(null, '', window.location.pathname + (currentActiveTab ? `#${currentActiveTab}` : ''));
+            }
+            const siteName = siteBranding.title || "LIVE 演唱會｜2027跨年晚會";
+            document.title = `${siteName} - 即時行程、卡司陣容、煙火轉播與活動總覽`;
+            const metaDesc = document.getElementById('html-page-desc');
+            if (metaDesc) {
+                metaDesc.content = "全臺最完整的 2027 跨年晚會與元旦升旗典禮資訊平台！即時更新臺北 101 煙火、幸福臺中、高雄夢時代、義大世界、總統府升旗等各大活動最新陣容、時間地點與交通時刻表。";
+            }
         }
 
         function toggleBookmarkFromModal() {
             if (currentModalEventId) {
                 toggleBookmark(currentModalEventId);
-                openDetailModal(currentModalEventId);
+                openDetailModal(currentModalEventId, false);
             }
         }
 
@@ -4083,7 +4192,7 @@
                             <td class="p-3.5 whitespace-nowrap text-xs text-slate-400">-</td>
                             <td class="p-3.5 whitespace-nowrap text-xs text-slate-400">0 次</td>
                             <td class="p-3.5">
-                                <button type="button" onclick="openDetailModal('${e.id}')" class="text-left font-bold text-slate-900 hover:text-purple-600 hover:underline max-w-[180px] sm:max-w-xs truncate flex items-center space-x-1 group" title="點擊預覽雷達活動詳情">
+                                <button type="button" onclick="openDetailModal('${e.id}', false)" class="text-left font-bold text-slate-900 hover:text-purple-600 hover:underline max-w-[180px] sm:max-w-xs truncate flex items-center space-x-1 group" title="點擊預覽雷達活動詳情">
                                     <span>${e.name}</span>
                                     <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-400 group-hover:text-purple-600 shrink-0"></i>
                                 </button>
@@ -4143,7 +4252,7 @@
                                 </span>
                             </td>
                             <td class="p-3.5">
-                                <button type="button" onclick="openDetailModal('${e.id}')" class="text-left font-bold text-slate-900 hover:text-indigo-600 hover:underline max-w-[180px] sm:max-w-xs truncate flex items-center space-x-1 group" title="點擊預覽活動詳情">
+                                <button type="button" onclick="openDetailModal('${e.id}', false)" class="text-left font-bold text-slate-900 hover:text-indigo-600 hover:underline max-w-[180px] sm:max-w-xs truncate flex items-center space-x-1 group" title="點擊預覽活動詳情">
                                     <span>${e.name}</span>
                                     <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 shrink-0"></i>
                                 </button>
@@ -4512,15 +4621,16 @@
                 document.getElementById('image-preview-container').classList.add('hidden');
             }
 
-            const cleanLineup = (e.lineup_image || '').split(',').filter(u => u && !u.startsWith('data:image/')).map(u => normalizeImageUrl(u)).join(',');
+            // 透過智慧拆解器還原所有多圖（無懼網址中的逗號），並轉為安全分隔符儲存
+            const cleanLineup = splitImageUrls(e.lineup_image).filter(u => !u.startsWith('data:image/')).join(MULTI_IMG_DELIM);
             document.getElementById('lineup-images-store').value = cleanLineup;
             renderGallery('lineup-images-store', 'lineup-gallery-container');
 
-            const cleanSchedule = (e.schedule_image || '').split(',').filter(u => u && !u.startsWith('data:image/')).map(u => normalizeImageUrl(u)).join(',');
+            const cleanSchedule = splitImageUrls(e.schedule_image).filter(u => !u.startsWith('data:image/')).join(MULTI_IMG_DELIM);
             document.getElementById('schedule-images-store').value = cleanSchedule;
             renderGallery('schedule-images-store', 'schedule-gallery-container');
 
-            const cleanContent = (e.content_images || '').split(',').filter(u => u && !u.startsWith('data:image/')).map(u => normalizeImageUrl(u)).join(',');
+            const cleanContent = splitImageUrls(e.content_images).filter(u => !u.startsWith('data:image/')).join(MULTI_IMG_DELIM);
             document.getElementById('content-images-store').value = cleanContent;
             renderGallery('content-images-store', 'content-gallery-container');
 
@@ -4674,6 +4784,7 @@
             renderAdminTable();
             updateCarouselView();
             injectDynamicEventsJsonLd();
+            renderSeoSemanticDirectory();
             closeFormModal();
 
             const success = await syncToGoogleSheet();
@@ -4711,6 +4822,7 @@
                 renderAdminTable();
                 updateCarouselView();
                 injectDynamicEventsJsonLd();
+                renderSeoSemanticDirectory();
                 await syncToGoogleSheet();
             }
         }
