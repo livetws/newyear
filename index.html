@@ -42,7 +42,7 @@
     }
     </script>
 
-    <!-- 動態 JSON-LD 注入容器 (讓 Google 搜尋精確抓取單一活動與卡司) -->
+    <!-- 動態 JSON-LD 注入容器 (純隱藏微資料，不佔畫面空間，讓 Google 搜尋精確收錄單一活動與卡司) -->
     <script type="application/ld+json" id="dynamic-events-jsonld"></script>
 
     <!-- PWA & Mobile Meta Tags -->
@@ -267,7 +267,7 @@
                 </div>
             </div>
 
-            <!-- Events Grid (黃金排序呈現；初次載入顯示骨架動畫) -->
+            <!-- Events Grid (現有活動卡片內建標準 <a href="?event=ID"> 連結，兼具清爽版面與 Google 爬蟲收錄能力) -->
             <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
             <!-- 首頁右下角回到 TOP 浮動按鈕 -->
@@ -284,18 +284,6 @@
                 <p class="text-sm text-slate-500 max-w-sm mb-4">請嘗試更換關鍵字搜尋，或重設篩選條件。</p>
                 <button onclick="resetSearch()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium shadow-sm">清除搜尋條件</button>
             </div>
-
-            <!-- SEO 語意化全場次活動索引區 (讓 Google 爬蟲直接讀取並索引每一場單一活動文章與卡司內容) -->
-            <section id="seo-semantic-directory" aria-label="全臺各縣市跨年晚會與元旦升旗活動完整目錄" class="pt-6 border-t border-slate-200/70 space-y-3">
-                <div class="flex items-center justify-between text-xs text-slate-500">
-                    <h2 class="font-bold text-slate-700 flex items-center space-x-1.5">
-                        <i data-lucide="list" class="w-3.5 h-3.5 text-indigo-600"></i>
-                        <span>全臺活動行程與卡司文字總覽目錄</span>
-                    </h2>
-                    <span>點擊任一場次可開啟完整時刻表與轉播資訊</span>
-                </div>
-                <div id="seo-semantic-articles" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600"></div>
-            </section>
         </div>
 
         <!-- ==================== HISTORY TAB (歷史活動專區) ==================== -->
@@ -392,10 +380,13 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 ml-1">全臺跨年與元旦升旗行程管理</h2>
                     </div>
 
-                    <!-- 第二行：功能按鈕整齊排列於獨立一行 -->
+                    <!-- 第二行：功能按鈕整齊排列於獨立一行 (含一鍵匯出 Sitemap.xml) -->
                     <div class="flex flex-wrap items-center gap-2 pt-1">
                         <button onclick="openWeeklyReportModal()" class="px-3.5 py-2 bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 text-indigo-700 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-200 shadow-2xs flex items-center space-x-1.5 transition">
                             <i data-lucide="newspaper" class="w-4 h-4 text-indigo-600"></i><span>每週活動週報</span>
+                        </button>
+                        <button onclick="exportGoogleSitemapXml()" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-200 shadow-2xs flex items-center space-x-1.5 transition" title="匯出全臺公開活動獨立網址地圖以提交 Google Search Console">
+                            <i data-lucide="file-code" class="w-4 h-4 text-emerald-600"></i><span>匯出 Sitemap</span>
                         </button>
                         <button onclick="openBrandingModal()" class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 shadow-2xs flex items-center space-x-1.5 transition">
                             <i data-lucide="palette" class="w-4 h-4 text-pink-600"></i><span>網站品牌與Logo設定</span>
@@ -486,7 +477,6 @@
                             <button onclick="triggerCloudCrawler()" id="radar-crawl-btn" class="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition">
                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>立即手動掃描全臺活動</span>
                             </button>
-                            <!-- 一鍵清空按鈕 -->
                             <button onclick="clearAllRadarEventsPrompt()" class="px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-600 rounded-xl text-xs font-bold border border-rose-200 shadow-2xs flex items-center space-x-1 transition" title="清空雷達待審池中所有項目">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>一鍵清空</span>
                             </button>
@@ -1183,7 +1173,7 @@
     <script>
         const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwQftVg70yJwJJ6kuvy3dRFetPStKr05ntksXZzqkoB-KMNTQ8fCuT-mY95b0RYPX61/exec";
         const FIXED_OG_IMAGE_URL = "https://lh3.googleusercontent.com/d/1clkcdAdlpo1ZMuRdUjrn0mtLtQhoK_PO";
-        const MULTI_IMG_DELIM = "|||"; // 安全多圖分隔符，徹底避免切斷 IG/Threads 網址中自帶的逗號
+        const MULTI_IMG_DELIM = "|||";
 
         const REGION_MAP = {
             '基隆市': '北部', '臺北市': '北部', '新北市': '北部', '桃園市': '北部', '新竹市': '北部', '新竹縣': '北部',
@@ -1277,7 +1267,7 @@
             });
 
             await syncDataFromCloud(false);
-            handleUrlEventDeepLink(); // 雲端最新資料抓回後再次檢查深層網址並自動展開單篇文章
+            handleUrlEventDeepLink();
         };
 
         function handleWindowScroll() {
@@ -1325,7 +1315,6 @@
             const str = String(rawStr).trim();
             if (!str) return [];
 
-            // 1. 若有新版安全分隔符 `|||` 或換行，優先以此拆解
             if (str.includes(MULTI_IMG_DELIM)) {
                 return str.split(MULTI_IMG_DELIM).map(u => normalizeImageUrl(u)).filter(Boolean);
             }
@@ -1333,13 +1322,12 @@
                 return str.split(/\r?\n+/).map(u => normalizeImageUrl(u)).filter(Boolean);
             }
 
-            // 2. 智慧偵測多個 http:// 或 https:// 網址的起始邊界（相容舊資料逗號或空格，且不會切斷網址中間的逗號）
             const matches = str.split(/,(?=\s*https?:\/\/)|\s+(?=https?:\/\/)/i);
             return matches.map(u => normalizeImageUrl(u)).filter(Boolean);
         }
 
         /**
-         * 動態注入 Google 搜尋引擎 Event 結構化資料 (JSON-LD)
+         * 動態注入 Google 搜尋引擎 Event 結構化資料 (JSON-LD，純隱藏微資料不佔版面空間)
          */
         function injectDynamicEventsJsonLd() {
             const container = document.getElementById('dynamic-events-jsonld');
@@ -1410,34 +1398,33 @@
         }
 
         /**
-         * 渲染頁面底部的全場次語意化內容區 (讓 Google 搜尋引擎爬蟲直接收錄每一場單一活動文章、卡司與獨立連結)
+         * 一鍵匯出標準 Google Search Console Sitemap.xml
          */
-        function renderSeoSemanticDirectory() {
-            const container = document.getElementById('seo-semantic-articles');
-            if (!container) return;
-
+        function exportGoogleSitemapXml() {
             const activeEvents = sortEventsByGoldenRule(events.filter(e => !isEffectivelyClosed(e) && e.status !== 'hidden'));
-            if (activeEvents.length === 0) {
-                container.innerHTML = '';
-                return;
-            }
+            const baseUrl = "https://livetws.github.io/newyear/";
+            const todayIso = new Date().toISOString().split('T')[0];
 
-            container.innerHTML = activeEvents.map(e => {
-                const lineupText = e.lineup ? e.lineup.replace(/\n/g, '、') : '依官方最新公布為準';
-                const descSnippet = e.content ? e.content.substring(0, 120) : `${e.city}${e.category}「${e.name}」於 ${e.location} 舉行，活動時間：${e.time}。`;
-                return `
-                    <article class="p-3.5 bg-white/80 hover:bg-white rounded-xl border border-slate-200/80 transition space-y-1 shadow-2xs">
-                        <h3 class="font-bold text-slate-900 text-xs sm:text-sm">
-                            <a href="?event=${encodeURIComponent(e.id)}" onclick="event.preventDefault(); openDetailModal('${e.id}');" class="hover:text-indigo-600 hover:underline">
-                                ${e.name}（${e.city} · ${e.time}）
-                            </a>
-                        </h3>
-                        <p class="text-[11px] text-slate-500"><strong>地點：</strong>${e.location} ｜ <strong>入場：</strong>${e.admission || '免費自由入場'}</p>
-                        <p class="text-[11px] text-indigo-800 line-clamp-1"><strong>演出卡司：</strong>${lineupText}</p>
-                        <p class="text-[11px] text-slate-600 line-clamp-2">${descSnippet}</p>
-                    </article>
-                `;
-            }).join('');
+            let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+            xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+            xml += `  <url>\n    <loc>${baseUrl}</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n`;
+
+            activeEvents.forEach(e => {
+                const modDate = e.updated_at || todayIso;
+                xml += `  <url>\n    <loc>${baseUrl}?event=${encodeURIComponent(e.id)}</loc>\n    <lastmod>${modDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+            });
+
+            xml += `</urlset>`;
+
+            const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'sitemap.xml';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            alert(`已成功產生並下載 sitemap.xml（共包含首頁與 ${activeEvents.length} 場公開活動獨立網址）！\n\n請將此檔案上傳至 GitHub 根目錄，並前往 Google Search Console 的「Sitemap」提交即可加速收錄。`);
         }
 
         function loadLocalEventsCache() {
@@ -1463,12 +1450,10 @@
             if (events.length > 0) {
                 isInitialLoading = false;
                 injectDynamicEventsJsonLd();
-                renderSeoSemanticDirectory();
             }
         }
 
         function handleUrlEventDeepLink() {
-            // 1. 優先支援標準查詢參數 ?event=evt-123 (Google 搜尋引擎可索引格式)
             const urlParams = new URLSearchParams(window.location.search);
             const queryEventId = urlParams.get('event');
             if (queryEventId) {
@@ -1476,7 +1461,6 @@
                 return;
             }
 
-            // 2. 向下相容舊版 #home?event=evt-123 網址
             const hash = window.location.hash;
             if (hash.includes('event=')) {
                 const match = hash.match(/event=([^&]+)/);
@@ -2049,7 +2033,6 @@
                             updateStats();
                             updateCarouselView();
                             injectDynamicEventsJsonLd();
-                            renderSeoSemanticDirectory();
 
                             isHistoryRendered = false;
                             isBookmarksRendered = false;
@@ -2124,7 +2107,6 @@
             localStorage.setItem('tw_nye_radar_events_cache', JSON.stringify(radarEvents));
             updateStats();
             injectDynamicEventsJsonLd();
-            renderSeoSemanticDirectory();
         }
 
         async function syncToGoogleSheet() {
@@ -2531,7 +2513,6 @@
         function addManualImageToStore(manualInputId, storeInputId, galleryContainerId) {
             const val = document.getElementById(manualInputId).value.trim();
             if (!val) return;
-            // 使用安全拆解，絕不會把 IG/Threads 網址中自帶的逗號切斷
             const newUrls = splitImageUrls(val);
             let currentUrls = splitImageUrls(document.getElementById(storeInputId).value);
             currentUrls = currentUrls.concat(newUrls);
@@ -3151,15 +3132,15 @@
                 const badgeColor = getRegionBadgeColor(e.region);
                 const lineupSummary = formatLineupSummary(e.lineup);
                 const cover = getEffectiveCoverImage(e);
-
                 const postponeLabel = String(e.postpone_status || '').trim();
+                const eventHref = `?event=${encodeURIComponent(e.id)}`;
 
                 let imageHtml = cover ? 
                     `<img src="${cover}" alt="${e.name}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" ${isLocked ? '' : `onclick="openDetailModal('${e.id}')"`}>` : 
                     `<div class="w-full h-full flex items-center justify-center p-4 text-center ${isLocked ? '' : 'cursor-pointer'} bg-gradient-to-br from-indigo-900 to-slate-900" ${isLocked ? '' : `onclick="openDetailModal('${e.id}')"`}><span class="text-white font-bold text-lg drop-shadow-md">${e.name}</span></div>`;
 
                 return `
-                    <div class="clean-card rounded-2xl overflow-hidden flex flex-col group shadow-sm ${isLocked ? 'locked-card' : ''} ${isPinned ? 'ring-2 ring-amber-400/50' : ''}">
+                    <article class="clean-card rounded-2xl overflow-hidden flex flex-col group shadow-sm ${isLocked ? 'locked-card' : ''} ${isPinned ? 'ring-2 ring-amber-400/50' : ''}">
                         <div class="relative h-52 overflow-hidden flex items-center justify-center bg-slate-900">
                             ${imageHtml}
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none"></div>
@@ -3197,8 +3178,10 @@
                         </div>
 
                         <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                            <div class="space-y-2.5 ${isLocked ? '' : 'cursor-pointer'}" ${isLocked ? '' : `onclick="openDetailModal('${e.id}')"`}>
-                                <h3 class="font-bold text-lg text-slate-900 group-hover:text-indigo-600 transition line-clamp-1">${e.name}</h3>
+                            <div class="space-y-2.5">
+                                <h3 class="font-bold text-lg text-slate-900 group-hover:text-indigo-600 transition line-clamp-1">
+                                    ${isLocked ? e.name : `<a href="${eventHref}" onclick="event.preventDefault(); openDetailModal('${e.id}');">${e.name}</a>`}
+                                </h3>
                                 <p class="text-xs text-slate-500 flex items-center space-x-1.5">
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-500 shrink-0"></i>
                                     <span class="line-clamp-1">${e.location}</span>
@@ -3218,14 +3201,14 @@
                                         <span>官方尚未開放瀏覽</span>
                                     </div>
                                 ` : `
-                                    <button onclick="openDetailModal('${e.id}')" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white text-xs font-semibold transition border border-indigo-200 flex items-center justify-center space-x-1.5 shadow-sm">
+                                    <a href="${eventHref}" onclick="event.preventDefault(); openDetailModal('${e.id}');" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white text-xs font-semibold transition border border-indigo-200 flex items-center justify-center space-x-1.5 shadow-sm">
                                         <i data-lucide="calendar-days" class="w-4 h-4"></i>
                                         <span>更多活動資訊</span>
-                                    </button>
+                                    </a>
                                 `}
                             </div>
                         </div>
-                    </div>
+                    </article>
                 `;
             }).join('');
 
@@ -3518,7 +3501,6 @@
             const targetEvent = events.find(e => String(e.id) === String(eventId));
             const eventCover = targetEvent ? getEffectiveCoverImage(targetEvent) : '';
             const baseUrl = window.location.origin + window.location.pathname;
-            // 產生 Google 搜尋與社群共享的標準獨立查詢網址 ?event=...
             const shareUrl = `${baseUrl}?event=${encodeURIComponent(eventId)}`;
             
             let shareText = `🎉 2027 跨年晚會推薦：【${eventName}】\n📍 地點：${targetEvent ? targetEvent.location : ''}\n⏰ 時間：${targetEvent ? targetEvent.time : ''}`;
@@ -3566,7 +3548,6 @@
 
             currentModalEventId = id;
 
-            // 同步更新網址列與 SEO 頁面標題/描述，讓單篇文章內容具備獨立檢索識別性
             if (updateUrl) {
                 const newUrl = `${window.location.pathname}?event=${encodeURIComponent(id)}`;
                 history.pushState({ eventId: id }, '', newUrl);
@@ -3589,7 +3570,6 @@
             const badgeColor = getRegionBadgeColor(e.region);
             const cover = getEffectiveCoverImage(e);
 
-            // 使用智慧拆解器 splitImageUrls，確保第二張以後的 IG/Threads 圖片完整無缺
             const lineupImgs = splitImageUrls(e.lineup_image);
             const scheduleImgs = splitImageUrls(e.schedule_image);
             const contentImgs = splitImageUrls(e.content_images);
@@ -3815,7 +3795,6 @@
             document.getElementById('detail-modal').classList.add('hidden');
             currentModalEventId = null;
 
-            // 關閉彈窗時自動清除 ?event= 參數，並還原首頁預設 SEO 標題與描述
             if (window.location.search.includes('event=')) {
                 history.replaceState(null, '', window.location.pathname + (currentActiveTab ? `#${currentActiveTab}` : ''));
             }
@@ -4621,7 +4600,6 @@
                 document.getElementById('image-preview-container').classList.add('hidden');
             }
 
-            // 透過智慧拆解器還原所有多圖（無懼網址中的逗號），並轉為安全分隔符儲存
             const cleanLineup = splitImageUrls(e.lineup_image).filter(u => !u.startsWith('data:image/')).join(MULTI_IMG_DELIM);
             document.getElementById('lineup-images-store').value = cleanLineup;
             renderGallery('lineup-images-store', 'lineup-gallery-container');
@@ -4784,7 +4762,6 @@
             renderAdminTable();
             updateCarouselView();
             injectDynamicEventsJsonLd();
-            renderSeoSemanticDirectory();
             closeFormModal();
 
             const success = await syncToGoogleSheet();
@@ -4822,7 +4799,6 @@
                 renderAdminTable();
                 updateCarouselView();
                 injectDynamicEventsJsonLd();
-                renderSeoSemanticDirectory();
                 await syncToGoogleSheet();
             }
         }
