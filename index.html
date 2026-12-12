@@ -47,9 +47,11 @@
 
     <!-- PWA & Mobile Meta Tags -->
     <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" id="pwa-app-title" content="LIVE演唱會2027跨年">
+    <link rel="icon" href="data:,">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -166,7 +168,7 @@
         <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl animate-soft-glow" style="animation-delay: 4s;"></div>
     </div>
 
-    <!-- Header Navigation (點擊 LOGO 全面重整清空搜尋並平滑置頂；頁首社群圖示還原常態淺色膠囊底色與邊框) -->
+    <!-- Header Navigation -->
     <header class="sticky top-0 z-40 clean-panel border-b border-slate-200 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer shrink-0" onclick="handleNavClick('home')">
@@ -177,7 +179,7 @@
                 </div>
             </div>
 
-            <!-- 右側導覽與社群 (還原常態專屬膠囊底色與邊框) -->
+            <!-- 右側導覽與社群 -->
             <div class="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
                 <div class="flex items-center space-x-1 border-r border-slate-200 pr-2 sm:pr-3">
                     <a href="https://www.instagram.com/livetws/" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-pink-50/80 text-pink-600 border border-pink-100 hover:bg-pink-100 transition shadow-2xs" title="Instagram">
@@ -215,7 +217,7 @@
 
         <!-- ==================== HOME TAB (探索活動) ==================== -->
         <div id="view-home" class="space-y-8 animate-fadeIn relative">
-            <!-- Hero Carousel Banner (5天內+輪播序 智慧動態輪播池) -->
+            <!-- Hero Carousel Banner -->
             <div class="relative rounded-2xl overflow-hidden clean-panel border border-indigo-100 shadow-xl h-64 sm:h-80 bg-slate-900">
                 <div id="hero-carousel-container" class="relative w-full h-full flex items-center justify-center">
                     <div class="text-slate-400 text-sm flex items-center space-x-2 animate-pulse">
@@ -267,7 +269,7 @@
                 </div>
             </div>
 
-            <!-- Events Grid (現有活動卡片內建標準 <a href="?event=ID"> 連結，兼具清爽版面與 Google 爬蟲收錄能力) -->
+            <!-- Events Grid -->
             <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
             <!-- 首頁右下角回到 TOP 浮動按鈕 -->
@@ -380,7 +382,7 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 ml-1">全臺跨年與元旦升旗行程管理</h2>
                     </div>
 
-                    <!-- 第二行：功能按鈕整齊排列於獨立一行 (含一鍵匯出 Sitemap.xml) -->
+                    <!-- 第二行：功能按鈕整齊排列於獨立一行 -->
                     <div class="flex flex-wrap items-center gap-2 pt-1">
                         <button onclick="openWeeklyReportModal()" class="px-3.5 py-2 bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 text-indigo-700 rounded-xl text-xs sm:text-sm font-semibold border border-indigo-200 shadow-2xs flex items-center space-x-1.5 transition">
                             <i data-lucide="newspaper" class="w-4 h-4 text-indigo-600"></i><span>每週活動週報</span>
@@ -463,7 +465,7 @@
                     </button>
                 </div>
 
-                <!-- 探索雷達專用操作面板 (包含社群情報貼文解析、立即手動掃描與一鍵清空) -->
+                <!-- 探索雷達專用操作面板 -->
                 <div id="radar-control-panel" class="hidden p-4 rounded-2xl bg-gradient-to-r from-purple-50 via-indigo-50 to-pink-50 border border-purple-200 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="flex items-center space-x-2">
@@ -551,7 +553,7 @@
                 </div>
             </div>
 
-            <!-- 後台右下角懸浮吸頂新增按鈕 (調整層級 z-50 與位置，徹底防止被底部遮擋) -->
+            <!-- 後台右下角懸浮吸頂新增按鈕 -->
             <button id="admin-fab-btn" onclick="openAddModal()" class="fixed bottom-24 md:bottom-10 right-6 z-50 p-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-full shadow-2xl shadow-indigo-600/40 flex items-center space-x-2 transition-all transform hover:scale-105 active:scale-95 hidden no-print" title="快速新增活動">
                 <i data-lucide="plus" class="w-6 h-6 stroke-[2.5]"></i>
                 <span class="text-sm font-bold pr-1">新增活動</span>
@@ -560,7 +562,7 @@
 
     </main>
 
-    <!-- 頁尾 (補齊 Instagram 文字標籤) -->
+    <!-- 頁尾 -->
     <footer class="w-full py-4 mt-8 border-t border-slate-200 bg-white/70 backdrop-blur-md text-center text-xs text-slate-500 z-10 relative no-print">
         <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-3">
             <div class="font-medium text-slate-700">
@@ -610,7 +612,8 @@
             <span class="text-[10px] font-medium">管理</span>
         </button>
     </nav>
-<!-- 每日瀏覽統計彈窗 -->
+
+    <!-- 每日瀏覽統計彈窗 -->
     <div id="daily-stats-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden no-print">
         <div class="clean-panel w-full max-w-md rounded-2xl overflow-hidden border border-indigo-200 shadow-2xl flex flex-col bg-white p-6 space-y-4 max-h-[85vh]">
             <div class="flex items-center justify-between border-b pb-3">
@@ -628,7 +631,7 @@
         </div>
     </div>
 
-    <!-- Detail Modal (雙層強制捲軸歸零置頂；轉播資訊放置於最末端收尾) -->
+    <!-- Detail Modal -->
     <div id="detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden no-print overflow-y-auto">
         <div id="detail-modal-card" class="clean-panel w-full max-w-2xl rounded-2xl overflow-hidden border border-slate-200 shadow-2xl max-h-[90vh] flex flex-col bg-white">
             <div id="modal-content" class="overflow-y-auto p-5 sm:p-6 space-y-4 flex-1"></div>
@@ -754,7 +757,7 @@
                     </div>
                 </div>
 
-                <!-- 社群分享預覽圖 (固定顯示) -->
+                <!-- 社群分享預覽圖 -->
                 <div class="p-3.5 bg-indigo-50/50 rounded-xl border border-indigo-100 space-y-2.5">
                     <div>
                         <span class="block text-xs font-bold text-indigo-950">2. 社群分享預覽縮圖 (官方直連固定)</span>
@@ -784,7 +787,7 @@
         </div>
     </div>
 
-    <!-- Form Modal (新增/編輯活動表單：區塊排序鏡像對照前台顯示，新增活動異動標籤欄位) -->
+    <!-- Form Modal -->
     <div id="form-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden no-print">
         <div class="clean-panel w-full max-w-2xl rounded-2xl overflow-hidden border border-indigo-200 shadow-2xl max-h-[90vh] flex flex-col bg-white">
             <div class="p-3.5 sm:p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50 sticky top-0 z-10">
@@ -812,11 +815,11 @@
                 </div>
             </div>
 
-            <!-- 表單內容區 (依序鏡像對照前台顯示順序) -->
+            <!-- 表單內容區 -->
             <form id="event-form" class="overflow-y-auto p-4 sm:p-5 space-y-3.5">
                 <input type="hidden" id="event-id">
 
-                <!-- 1. 發布時間 與 異動狀態標籤 (下拉/自訂輸入) -->
+                <!-- 1. 發布時間 與 異動狀態標籤 -->
                 <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="flex flex-col space-y-1">
                         <div class="flex items-center justify-between">
@@ -829,7 +832,7 @@
                         <input type="text" id="input-published-at" placeholder="例如：2026/11/01 10:00" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-mono">
                     </div>
 
-                    <!-- 活動異動標籤 (下拉選單 + 可自訂鍵入) -->
+                    <!-- 活動異動標籤 -->
                     <div class="flex flex-col space-y-1">
                         <label class="text-xs font-bold text-amber-900 flex items-center space-x-1">
                             <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-600"></i>
@@ -1019,7 +1022,7 @@
                     <div id="schedule-gallery-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
                 </div>
 
-                <!-- 7. 活動內容 (多圖上傳) -->
+                <!-- 7. 活動內容 -->
                 <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5">
                     <span class="block text-xs font-bold text-slate-800">7. 活動內容 (選填)</span>
                     <textarea id="input-content" rows="3" placeholder="輸入活動詳細特色說明、周邊市集、煙火倒數亮點、交通接駁管制等資訊..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-indigo-500"></textarea>
@@ -1054,7 +1057,7 @@
                     <input type="text" id="input-youtube" placeholder="https://www.youtube.com/watch?v=... 或 https://youtu.be/..." class="w-full px-3.5 py-2 bg-white border border-rose-200 rounded-xl text-xs focus:outline-none focus:border-rose-500">
                 </div>
 
-                <!-- 9. 轉播資訊 (移至最末端，支援 Markdown 超連結) -->
+                <!-- 9. 轉播資訊 -->
                 <div class="p-3.5 bg-sky-50/60 rounded-xl border border-sky-100 space-y-2">
                     <label class="block text-xs font-bold text-sky-950 flex items-center space-x-1.5">
                         <i data-lucide="tv" class="w-3.5 h-3.5 text-sky-600"></i>
@@ -1064,7 +1067,7 @@
                     <textarea id="input-broadcast" rows="2" placeholder="電視轉播：三立都會台、TVBS歡樂台&#10;網路直播：[LINE TODAY 現場直播](https://today.line.me/...)&#10;廣播電台：好事989" class="w-full px-3 py-2 bg-white border border-sky-200 rounded-xl text-xs focus:outline-none focus:border-sky-500 shadow-2xs"></textarea>
                 </div>
 
-                <!-- 10. 活動連結 (底部收尾) -->
+                <!-- 10. 活動連結 -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">活動連結</label>
                     <input type="text" id="input-link" placeholder="https://..." class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none shadow-2xs">
@@ -1131,7 +1134,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">確認新密碼</label>
-                    <input type="password" id="confirm-password-input" placeholder="再次輸入新密碼..." class="w-full px-3.5 py-2.5 border rounded-xl text-sm focus:outline-none focus:border-indigo-500">
+                    <input type="password" id="confirm-password-input" placeholder="再次輸入新密碼..." class="w-full px-3.5 py-2 border rounded-xl text-sm focus:outline-none focus:border-indigo-500">
                 </div>
             </div>
             <div class="flex justify-end space-x-2 pt-2">
@@ -1236,13 +1239,13 @@
         ];
 
         window.onload = async function() {
+            clearObsoleteCaches();
             clearAdminSearchInput();
             loadSavedBranding();
             loadCategoryConfigs();
             loadBookmarks();
             buildDynamicCategoryTabs();
             
-            loadLocalEventsCache();
             renderEvents();
             updateCarouselView();
             updateStats();
@@ -1270,6 +1273,13 @@
             handleUrlEventDeepLink();
         };
 
+        function clearObsoleteCaches() {
+            try {
+                localStorage.removeItem('tw_nye_events_2027_production');
+                localStorage.removeItem('tw_nye_radar_events_cache');
+            } catch (e) {}
+        }
+
         function handleWindowScroll() {
             const topBtn = document.getElementById('back-to-top-btn');
             if (!topBtn) return;
@@ -1291,9 +1301,6 @@
             if (adminSearch) adminSearch.value = '';
         }
 
-        /**
-         * 自動將 Meta (IG / Threads / FB) 圖片轉為代理防破圖網址 (不佔用 Google Drive 空間)
-         */
         function normalizeImageUrl(url) {
             if (!url) return '';
             const cleanUrl = String(url).trim();
@@ -1305,11 +1312,6 @@
             return cleanUrl;
         }
 
-        /**
-         * 智慧多圖字串拆解器：
-         * 支援新版 `|||` 分隔符、換行，並能智慧辨識 `https://` / `http://` 邊界，
-         * 徹底防止 Meta 網址自帶逗號 `,` 造成第二張以後被切斷破圖！
-         */
         function splitImageUrls(rawStr) {
             if (!rawStr) return [];
             const str = String(rawStr).trim();
@@ -1326,9 +1328,6 @@
             return matches.map(u => normalizeImageUrl(u)).filter(Boolean);
         }
 
-        /**
-         * 動態注入 Google 搜尋引擎 Event 結構化資料 (JSON-LD，純隱藏微資料不佔版面空間)
-         */
         function injectDynamicEventsJsonLd() {
             const container = document.getElementById('dynamic-events-jsonld');
             if (!container) return;
@@ -1397,9 +1396,6 @@
             container.textContent = JSON.stringify(schemaList);
         }
 
-        /**
-         * 一鍵匯出標準 Google Search Console Sitemap.xml
-         */
         function exportGoogleSitemapXml() {
             const activeEvents = sortEventsByGoldenRule(events.filter(e => !isEffectivelyClosed(e) && e.status !== 'hidden'));
             const baseUrl = "https://livetws.github.io/newyear/";
@@ -1425,32 +1421,6 @@
             document.body.removeChild(link);
 
             alert(`已成功產生並下載 sitemap.xml（共包含首頁與 ${activeEvents.length} 場公開活動獨立網址）！\n\n請將此檔案上傳至 GitHub 根目錄，並前往 Google Search Console 的「Sitemap」提交即可加速收錄。`);
-        }
-
-        function loadLocalEventsCache() {
-            const saved = localStorage.getItem('tw_nye_events_2027_production');
-            if (saved) {
-                try {
-                    events = JSON.parse(saved);
-                    events.forEach(e => {
-                        e.time = sanitizeTimeDisplay(e.time);
-                        const cRaw = String(e.is_carousel || '').trim().toLowerCase();
-                        e.is_carousel = (cRaw === 'true' || cRaw === '1' || cRaw === 'yes');
-                        e.is_pinned = (String(e.is_pinned).trim().toLowerCase() === 'true' || e.is_pinned === 1);
-                        e.is_ticket = (String(e.is_ticket).trim().toLowerCase() === 'true' || e.is_ticket === 1);
-                        e.broadcast_info = e.broadcast_info || '';
-                        e.postpone_status = e.postpone_status || '';
-                    });
-                } catch(e) { events = []; }
-            }
-            const savedRadar = localStorage.getItem('tw_nye_radar_events_cache');
-            if (savedRadar) {
-                try { radarEvents = JSON.parse(savedRadar); } catch(e) { radarEvents = []; }
-            }
-            if (events.length > 0) {
-                isInitialLoading = false;
-                injectDynamicEventsJsonLd();
-            }
         }
 
         function handleUrlEventDeepLink() {
@@ -1779,7 +1749,7 @@
                 ogImageUrl: FIXED_OG_IMAGE_URL
             };
 
-            localStorage.setItem('tw_nye_site_branding', JSON.stringify(siteBranding));
+            try { localStorage.setItem('tw_nye_site_branding', JSON.stringify(siteBranding)); } catch(e) {}
             applySiteBranding();
 
             const GAS_URL = getActiveGasUrl();
@@ -1848,7 +1818,7 @@
 
         function switchTab(tabId, updateHash = true) {
             currentActiveTab = tabId;
-            localStorage.setItem('tw_nye_active_tab', tabId);
+            try { localStorage.setItem('tw_nye_active_tab', tabId); } catch(e) {}
             if (updateHash && !window.location.search.includes('event=')) {
                 history.replaceState(null, null, `#${tabId}`);
             }
@@ -1935,7 +1905,7 @@
 
         function saveCategoryConfigsLocally() {
             deduplicateCategoryConfigs();
-            localStorage.setItem('tw_nye_cat_configs_v1', JSON.stringify(categoryConfigs));
+            try { localStorage.setItem('tw_nye_cat_configs_v1', JSON.stringify(categoryConfigs)); } catch(e) {}
         }
 
         function syncCategoriesWithEvents() {
@@ -1964,7 +1934,7 @@
                             siteBranding.subtitle = data.siteBranding.subtitle || siteBranding.subtitle;
                             siteBranding.logoUrl = data.siteBranding.logoUrl || siteBranding.logoUrl;
                             siteBranding.ogImageUrl = FIXED_OG_IMAGE_URL;
-                            localStorage.setItem('tw_nye_site_branding', JSON.stringify(siteBranding));
+                            try { localStorage.setItem('tw_nye_site_branding', JSON.stringify(siteBranding)); } catch(e) {}
                             applySiteBranding();
                         }
 
@@ -1980,7 +1950,6 @@
 
                         if (data.radarEvents && Array.isArray(data.radarEvents)) {
                             radarEvents = data.radarEvents;
-                            localStorage.setItem('tw_nye_radar_events_cache', JSON.stringify(radarEvents));
                         }
 
                         if (Array.isArray(data.events)) {
@@ -2025,37 +1994,40 @@
                             }
 
                             isInitialLoading = false;
-                            saveDataLocally();
-                            syncCategoriesWithEvents();
-                            buildDynamicCategoryTabs();
-                            buildAdminCategoryQuickFilters();
-                            renderEvents();
-                            updateStats();
-                            updateCarouselView();
-                            injectDynamicEventsJsonLd();
-
-                            isHistoryRendered = false;
-                            isBookmarksRendered = false;
-                            isAdminTableRendered = false;
-
-                            if (currentActiveTab === 'history') { buildHistoryYearTabs(); renderHistoryEvents(); isHistoryRendered = true; }
-                            if (currentActiveTab === 'bookmarks') { renderBookmarks(); isBookmarksRendered = true; }
-                            if (currentActiveTab === 'admin' && isAdminUnlocked) { renderAdminTable(); isAdminTableRendered = true; }
-
-                            lucide.createIcons();
+                            refreshAllViewsAfterDataChange();
                             setAdminSyncStatus('success', '雲端已連線');
                             if (isManual) alert('已成功從 Google 試算表同步最新活動、分類排序與探索雷達資料庫！');
                             return;
                         }
                     }
                 } catch (err) {
-                    console.error("雲端讀取失敗，使用本機快取", err);
+                    console.error("雲端讀取失敗：", err);
                     setAdminSyncStatus('error', '連線異常');
                 }
             }
             isInitialLoading = false;
             renderEvents();
-            if (isManual) alert('請先確認 Google 試算表 API 網址設定。');
+            if (isManual) alert('雲端同步失敗，請確認 Google 試算表 API 網址設定或網路連線。');
+        }
+
+        function refreshAllViewsAfterDataChange() {
+            updateStats();
+            injectDynamicEventsJsonLd();
+            syncCategoriesWithEvents();
+            buildDynamicCategoryTabs();
+            buildAdminCategoryQuickFilters();
+            renderEvents();
+            updateCarouselView();
+
+            isHistoryRendered = false;
+            isBookmarksRendered = false;
+            isAdminTableRendered = false;
+
+            if (currentActiveTab === 'history') { buildHistoryYearTabs(); renderHistoryEvents(); isHistoryRendered = true; }
+            if (currentActiveTab === 'bookmarks') { renderBookmarks(); isBookmarksRendered = true; }
+            if (currentActiveTab === 'admin' && isAdminUnlocked) { renderAdminTable(); isAdminTableRendered = true; }
+
+            lucide.createIcons();
         }
 
         function updateDailyVisitsDisplay() {
@@ -2102,13 +2074,6 @@
             document.getElementById('daily-stats-modal').classList.add('hidden');
         }
 
-        function saveDataLocally() {
-            localStorage.setItem('tw_nye_events_2027_production', JSON.stringify(events));
-            localStorage.setItem('tw_nye_radar_events_cache', JSON.stringify(radarEvents));
-            updateStats();
-            injectDynamicEventsJsonLd();
-        }
-
         async function syncToGoogleSheet() {
             setAdminSyncStatus('loading', '儲存中...');
             const GAS_URL = getActiveGasUrl();
@@ -2132,7 +2097,7 @@
                     setAdminSyncStatus('success', '雲端已連線');
                     return true;
                 } else {
-                    setAdminSyncStatus('error', '權限錯誤');
+                    setAdminSyncStatus('error', '權限或寫入錯誤');
                     return false;
                 }
             } catch (err) {
@@ -2643,7 +2608,7 @@
             updateBookmarkBadge();
         }
         function saveBookmarks() {
-            localStorage.setItem('tw_nye_bookmarks_2027_production', JSON.stringify(bookmarks));
+            try { localStorage.setItem('tw_nye_bookmarks_2027_production', JSON.stringify(bookmarks)); } catch(e) {}
             updateBookmarkBadge();
         }
         function updateBookmarkBadge() {
@@ -2669,10 +2634,10 @@
             btn.innerText = '驗證中...';
             btn.disabled = true;
 
-            const hash = await sha256(pwd);
-            const GAS_URL = getActiveGasUrl();
-
             try {
+                const hash = await sha256(pwd);
+                const GAS_URL = getActiveGasUrl();
+
                 const res = await fetch(GAS_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2732,11 +2697,11 @@
             btn.innerText = '同步試算表中...';
             btn.disabled = true;
 
-            const newHash = await sha256(p1);
-            const GAS_URL = getActiveGasUrl();
+            try {
+                const newHash = await sha256(p1);
+                const GAS_URL = getActiveGasUrl();
 
-            if (GAS_URL) {
-                try {
+                if (GAS_URL) {
                     const res = await fetch(GAS_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2749,20 +2714,22 @@
                     const data = await res.json();
                     if (data && data.status === "error") {
                         alert(data.message || '修改失敗！');
-                        btn.innerText = '確認修改';
-                        btn.disabled = false;
                         return;
                     }
-                } catch(e) { console.error("密碼同步雲端失敗", e); }
-            }
+                }
 
-            currentAdminSessionHash = newHash;
-            alert('管理員密碼修改成功！已即時寫入試算表「系統設定」分頁。');
-            closePasswordChangeModal();
-            document.getElementById('new-password-input').value = '';
-            document.getElementById('confirm-password-input').value = '';
-            btn.innerText = '確認修改';
-            btn.disabled = false;
+                currentAdminSessionHash = newHash;
+                alert('管理員密碼修改成功！已即時寫入試算表「系統設定」分頁。');
+                closePasswordChangeModal();
+                document.getElementById('new-password-input').value = '';
+                document.getElementById('confirm-password-input').value = '';
+            } catch(e) {
+                console.error("密碼同步雲端失敗", e);
+                alert('密碼修改時發生連線異常，請重試。');
+            } finally {
+                btn.innerText = '確認修改';
+                btn.disabled = false;
+            }
         }
 
         function openCategoryManageModal() {
@@ -2878,7 +2845,7 @@
                         e.updated_at = new Date().toISOString().split('T')[0];
                     }
                 });
-                saveDataLocally();
+                refreshAllViewsAfterDataChange();
                 await syncToGoogleSheet();
             }
 
@@ -3388,11 +3355,6 @@
             lucide.createIcons();
         }
 
-        function parseLineupNames(rawStr) {
-            if (!rawStr) return [];
-            return rawStr.split(/[,，、|│]+/).map(s => s.trim()).filter(Boolean);
-        }
-
         function parseLineupBadgesStructured(lineupStr) {
             if (!lineupStr) return '';
             const lines = lineupStr.split('\n').map(l => l.trim()).filter(Boolean);
@@ -3544,7 +3506,7 @@
             if (!e) return;
 
             e.view_count = (Number(e.view_count) || 0) + 1;
-            saveDataLocally();
+            updateStats();
 
             currentModalEventId = id;
 
@@ -3711,7 +3673,6 @@
                     </div>
                 ` : ''}
 
-                <!-- YouTube 影音嵌入 (維持原版面位置) -->
                 ${youtubeEmbed ? `
                     <div class="space-y-2">
                         <h4 class="text-base sm:text-lg font-bold text-slate-900 uppercase tracking-wider flex items-center space-x-2">
@@ -3724,7 +3685,6 @@
                     </div>
                 ` : ''}
 
-                <!-- 轉播資訊 (放在最後面，未填寫完全隱藏，填寫時乾淨超連結不露出裸網址) -->
                 ${e.broadcast_info && e.broadcast_info.trim().length > 0 ? `
                     <div class="p-4 bg-sky-50/70 rounded-2xl border border-sky-100 space-y-2">
                         <h4 class="text-base sm:text-lg font-bold text-sky-950 flex items-center space-x-2">
@@ -4042,15 +4002,7 @@
             events[idx].status = newStatus;
             events[idx].updated_at = new Date().toISOString().split('T')[0];
             
-            saveDataLocally();
-            updateStats();
-            renderEvents();
-            buildHistoryYearTabs();
-            renderHistoryEvents();
-            renderBookmarks();
-            renderAdminTable();
-            updateCarouselView();
-
+            refreshAllViewsAfterDataChange();
             await syncToGoogleSheet();
         }
 
@@ -4061,9 +4013,7 @@
             events[idx].is_pinned = !events[idx].is_pinned;
             events[idx].updated_at = new Date().toISOString().split('T')[0];
 
-            saveDataLocally();
-            renderEvents();
-            renderAdminTable();
+            refreshAllViewsAfterDataChange();
             await syncToGoogleSheet();
         }
 
@@ -4075,9 +4025,7 @@
             events[idx].weight = trimmed === '' ? '' : Number(trimmed);
             events[idx].updated_at = new Date().toISOString().split('T')[0];
 
-            saveDataLocally();
-            renderEvents();
-            renderAdminTable();
+            refreshAllViewsAfterDataChange();
             await syncToGoogleSheet();
         }
 
@@ -4095,9 +4043,7 @@
             }
             events[idx].updated_at = new Date().toISOString().split('T')[0];
 
-            saveDataLocally();
-            updateCarouselView();
-            renderAdminTable();
+            refreshAllViewsAfterDataChange();
             await syncToGoogleSheet();
         }
 
@@ -4282,7 +4228,6 @@
                 if (data && data.status === 'success') {
                     if (Array.isArray(data.radarEvents)) {
                         radarEvents = data.radarEvents;
-                        saveDataLocally();
                     }
                     renderAdminTable();
                     updateStats();
@@ -4307,7 +4252,6 @@
             }
             if (confirm(`確定要一次清空目前雷達池中的全部 ${radarEvents.length} 筆待審活動嗎？\n\n注意：此動作只會清空待審池，已經發布到正式資料庫的活動不受任何影響！`)) {
                 radarEvents = [];
-                saveDataLocally();
                 renderAdminTable();
                 updateStats();
 
@@ -4412,7 +4356,6 @@
             };
 
             radarEvents.unshift(newRadarItem);
-            saveDataLocally();
             renderAdminTable();
             updateStats();
             syncRadarToGoogleSheet();
@@ -4461,7 +4404,6 @@
         async function ignoreRadarEvent(radarId) {
             if (confirm('確定要忽略並從雷達池中移除這筆探索活動嗎？')) {
                 radarEvents = radarEvents.filter(r => String(r.id) !== String(radarId));
-                saveDataLocally();
                 renderAdminTable();
                 updateStats();
                 await syncRadarToGoogleSheet();
@@ -4690,86 +4632,83 @@
             saveBtn.innerText = '儲存中...';
             saveBtn.disabled = true;
 
-            const editId = document.getElementById('event-id').value;
-            const city = document.getElementById('input-city').value;
-            const region = getRegionByCity(city);
-            const nowIso = new Date().toISOString().split('T')[0];
+            try {
+                const editId = document.getElementById('event-id').value;
+                const city = document.getElementById('input-city').value;
+                const region = getRegionByCity(city);
+                const nowIso = new Date().toISOString().split('T')[0];
 
-            let existingViews = 0;
-            if (editId) {
-                const old = events.find(x => String(x.id) === String(editId));
-                if (old) existingViews = Number(old.view_count) || 0;
-            }
-            
-            const eventData = {
-                id: editId ? String(editId) : 'evt-' + Date.now(),
-                category: category,
-                name: name,
-                city: city,
-                region: region,
-                time: sanitizeTimeDisplay(time),
-                location: location,
-                status: document.getElementById('input-status').value,
-                weight: weightVal === '' ? '' : Number(weightVal),
-                view_count: existingViews,
-                admission: admission,
-                published_at: publishedAt || `${nowIso} 10:00`,
-                postpone_status: postponeStatus,
-                is_pinned: isPinned,
-                is_ticket: isTicket,
-                ticket_title: ticketTitle,
-                ticket_plans_json: JSON.stringify(currentTicketPlans),
-                content: contentVal,
-                content_images: contentImages,
-                youtube_url: youtubeVal,
-                broadcast_info: broadcastVal,
-                image: image,
-                lineup: document.getElementById('input-lineup').value.trim(),
-                lineup_image: lineupImage,
-                link: document.getElementById('input-link').value.trim(),
-                desc: document.getElementById('input-desc').value.trim(),
-                schedule_image: scheduleImage,
-                is_carousel: isCarousel,
-                carousel_order: isCarousel ? Number(carouselOrderVal) : '',
-                updated_at: nowIso
-            };
+                let existingViews = 0;
+                if (editId) {
+                    const old = events.find(x => String(x.id) === String(editId));
+                    if (old) existingViews = Number(old.view_count) || 0;
+                }
+                
+                const eventData = {
+                    id: editId ? String(editId) : 'evt-' + Date.now(),
+                    category: category,
+                    name: name,
+                    city: city,
+                    region: region,
+                    time: sanitizeTimeDisplay(time),
+                    location: location,
+                    status: document.getElementById('input-status').value,
+                    weight: weightVal === '' ? '' : Number(weightVal),
+                    view_count: existingViews,
+                    admission: admission,
+                    published_at: publishedAt || `${nowIso} 10:00`,
+                    postpone_status: postponeStatus,
+                    is_pinned: isPinned,
+                    is_ticket: isTicket,
+                    ticket_title: ticketTitle,
+                    ticket_plans_json: JSON.stringify(currentTicketPlans),
+                    content: contentVal,
+                    content_images: contentImages,
+                    youtube_url: youtubeVal,
+                    broadcast_info: broadcastVal,
+                    image: image,
+                    lineup: document.getElementById('input-lineup').value.trim(),
+                    lineup_image: lineupImage,
+                    link: document.getElementById('input-link').value.trim(),
+                    desc: document.getElementById('input-desc').value.trim(),
+                    schedule_image: scheduleImage,
+                    is_carousel: isCarousel,
+                    carousel_order: isCarousel ? Number(carouselOrderVal) : '',
+                    updated_at: nowIso
+                };
 
-            if (editId) {
-                const index = events.findIndex(item => String(item.id) === String(editId));
-                if (index > -1) { 
-                    events[index] = eventData; 
+                if (editId) {
+                    const index = events.findIndex(item => String(item.id) === String(editId));
+                    if (index > -1) { 
+                        events[index] = eventData; 
+                    } else {
+                        events.unshift(eventData);
+                    }
                 } else {
                     events.unshift(eventData);
                 }
-            } else {
-                events.unshift(eventData);
-            }
 
-            if (window.pendingConvertRadarId) {
-                radarEvents = radarEvents.filter(r => String(r.id) !== String(window.pendingConvertRadarId));
-                window.pendingConvertRadarId = null;
-                syncRadarToGoogleSheet();
-            }
+                if (window.pendingConvertRadarId) {
+                    radarEvents = radarEvents.filter(r => String(r.id) !== String(window.pendingConvertRadarId));
+                    window.pendingConvertRadarId = null;
+                    syncRadarToGoogleSheet();
+                }
 
-            saveDataLocally();
-            syncCategoriesWithEvents();
-            buildDynamicCategoryTabs();
-            buildAdminCategoryQuickFilters();
-            renderEvents();
-            buildHistoryYearTabs();
-            renderHistoryEvents();
-            renderBookmarks();
-            renderAdminTable();
-            updateCarouselView();
-            injectDynamicEventsJsonLd();
-            closeFormModal();
+                refreshAllViewsAfterDataChange();
+                closeFormModal();
 
-            const success = await syncToGoogleSheet();
-            saveBtn.innerText = '儲存活動';
-            saveBtn.disabled = false;
-
-            if (success) {
-                alert('活動已成功儲存並同步至 Google 試算表！');
+                const success = await syncToGoogleSheet();
+                if (success) {
+                    alert('活動已成功儲存並同步至 Google 試算表！');
+                } else {
+                    alert('同步至 Google 試算表失敗，請確認雲端連線或權限設定！');
+                }
+            } catch (err) {
+                console.error("儲存活動發生異常:", err);
+                alert('儲存過程發生異常：' + err.message);
+            } finally {
+                saveBtn.innerText = '儲存活動';
+                saveBtn.disabled = false;
             }
         }
 
@@ -4787,18 +4726,8 @@
             if (confirm('確定要刪除這項活動嗎？此動作將同時同步清除 Google 試算表中的資料。')) {
                 events = events.filter(e => String(e.id) !== String(id));
                 bookmarks = bookmarks.filter(bId => String(bId) !== String(id));
-                saveDataLocally();
                 saveBookmarks();
-                syncCategoriesWithEvents();
-                buildDynamicCategoryTabs();
-                buildAdminCategoryQuickFilters();
-                renderEvents();
-                buildHistoryYearTabs();
-                renderHistoryEvents();
-                renderBookmarks();
-                renderAdminTable();
-                updateCarouselView();
-                injectDynamicEventsJsonLd();
+                refreshAllViewsAfterDataChange();
                 await syncToGoogleSheet();
             }
         }
@@ -4815,8 +4744,10 @@
 
         function saveGasSettings() {
             const url = document.getElementById('gas-url-input').value.trim();
-            localStorage.setItem('tw_nye_gas_url_cloud', url);
-            localStorage.setItem('tw_nye_gas_url_light', url);
+            try {
+                localStorage.setItem('tw_nye_gas_url_cloud', url);
+                localStorage.setItem('tw_nye_gas_url_light', url);
+            } catch(e) {}
             alert('已成功儲存 Google Apps Script 連結設定！即將為您重新進行全域同步。');
             closeSyncModal();
             syncDataFromCloud(true);
